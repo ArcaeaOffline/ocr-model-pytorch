@@ -15,5 +15,5 @@ MISC = MiscConfig()
 
 ONNX = OnnxConfig(
     pytorch_model_path=MODEL.save_early_stop_path,
-    version=(1, 0, 1),
+    version=(1, 0, 3),
 )
