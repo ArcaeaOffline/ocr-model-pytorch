@@ -78,7 +78,11 @@ class OnnxOutputValidator:
     def __assert_close(self, torch_results, onnx_results):
         assert len(torch_results) == len(onnx_results)
         for _torch, _onnx in zip(torch_results, onnx_results):
-            torch.testing.assert_close(_torch, torch.tensor(_onnx))
+            _onnx = torch.tensor(_onnx)
+            # 模型 decoded_output 输出为 INT32，torch 侧 argmax 为 INT64，对比前统一 dtype
+            if _torch.dtype == torch.int64:
+                _onnx = _onnx.long()
+            torch.testing.assert_close(_torch, _onnx)
 
     def assert_onnx_torch_close(self, image: Image.Image):
         onnx_model_outputs, onnx_decoded_outputs = self.onnx_outputs(image)

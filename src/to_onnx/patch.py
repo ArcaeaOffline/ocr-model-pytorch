@@ -66,6 +66,13 @@ def patch_onnx_model(onnx_model: onnx.ModelProto):
             raw_input_cast_node,
         ]
     )
+    # ONNX 规范要求节点保持拓扑排序（producer 必须先于 consumer）。
+    # 预处理链只依赖输入 raw_image，必须位于节点列表开头；
+    # 否则 OpenCV dnn importer（按列表顺序解析）会报 unknown input 'image'。
+    pre_nodes = list(onnx_model.graph.node)[-4:]
+    rest_nodes = list(onnx_model.graph.node)[:-4]
+    onnx_model.graph.ClearField("node")
+    onnx_model.graph.node.extend(pre_nodes + rest_nodes)
     onnx_model.graph.input.pop()
     onnx_model.graph.input.extend([raw_input_tensor])
     # endregion
@@ -93,19 +100,29 @@ def patch_onnx_model(onnx_model: onnx.ModelProto):
     argmax_node = onnx.helper.make_node(
         "ArgMax",
         inputs=[softmax_node.output[0]],
-        outputs=["decoded_output"],
+        outputs=["decoded_output_argmax"],
         axis=2,  # Compute argmax along axis 2
         keepdims=0,  # Remove the axis
     )
+    # ArgMax 固定输出 INT64；末尾加 Cast 转 INT32 便于各运行时读取
+    # （OpenCV Java 绑定不支持读取 CV_64S Mat，INT32 输出可直接读）
+    cast_node = onnx.helper.make_node(
+        "Cast",
+        inputs=[argmax_node.output[0]],
+        outputs=["decoded_output"],
+        to=onnx.TensorProto.INT32,
+    )
 
-    onnx_model.graph.node.extend([permute_node, softmax_node, argmax_node])
+    onnx_model.graph.node.extend(
+        [permute_node, softmax_node, argmax_node, cast_node]
+    )
 
     # Update the model's output tensor
     onnx_model.graph.output.extend(
         [
             onnx.helper.make_tensor_value_info(
-                argmax_node.output[0],
-                onnx.TensorProto.INT64,
+                cast_node.output[0],
+                onnx.TensorProto.INT32,
                 [output_tensor.type.tensor_type.shape.dim[1].dim_value, 1],
             )
         ]
