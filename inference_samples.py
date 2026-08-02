@@ -11,15 +11,15 @@ import config as cfg
 from inference import inference
 from src.models import CRNN
 from src.utils import DatabaseHelper, SamplesHelper
-from src.utils.model_info import ModelInfo
+from src.utils.model_info import TrainingInfo
 
 database_helper = DatabaseHelper()
 samples_helper = SamplesHelper()
 
-model_info = ModelInfo.from_dict(
-    json.loads(cfg.MODEL.save_info_path.read_text(encoding="utf-8"))
+training_info = TrainingInfo.from_dict(
+    json.loads(cfg.MODEL.save_training_info_path.read_text(encoding="utf-8"))
 )
-labels = model_info.labels
+labels = training_info.labels
 num_chars = len(labels) - 1
 
 model = CRNN(

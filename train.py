@@ -15,7 +15,7 @@ from src import engine
 from src.models import CRNN
 from src.utils.early_stopping import EarlyStopping
 from src.utils.logging_config import predictions_table, setup_logging
-from src.utils.model_info import dump_model_info
+from src.utils.model_info import dump_training_info
 from src.utils.model_decoders import decode_padded_predictions, decode_predictions
 from src.utils.plot import plot_acc, plot_losses
 
@@ -165,11 +165,11 @@ def run_training():
         cfg.MODEL.save_base_path,
     )
 
-    cfg.MODEL.save_info_path.write_text(
-        json.dumps(dump_model_info(training_labels).asdict(), ensure_ascii=False),
+    cfg.MODEL.save_training_info_path.write_text(
+        json.dumps(dump_training_info(training_labels).asdict(), ensure_ascii=False),
         encoding="utf-8",
     )
-    logger.info("ModelInfo saved to %s", cfg.MODEL.save_info_path)
+    logger.info("ModelInfo saved to %s", cfg.MODEL.save_training_info_path)
 
     plot_losses(train_loss_data, valid_loss_data)
     plot_acc(accuracy_data)

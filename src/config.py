@@ -39,6 +39,8 @@ class ModelConfig:
     save_early_stop_path_override: Optional[Path] = None
     save_best_acc_path_override: Optional[Path] = None
     save_info_path_override: Optional[Path] = None
+    save_training_info_path_override: Optional[Path] = None
+    save_patch_info_path_override: Optional[Path] = None
 
     @property
     def save_early_stop_path(self):
@@ -60,6 +62,20 @@ class ModelConfig:
             return self.save_info_path_override
 
         return self.save_base_path.with_name("model_info.json")
+
+    @property
+    def save_training_info_path(self):
+        if self.save_training_info_path_override is not None:
+            return self.save_training_info_path_override
+
+        return self.save_base_path.with_name("model_training_info.json")
+
+    @property
+    def save_patch_info_path(self):
+        if self.save_patch_info_path_override is not None:
+            return self.save_patch_info_path_override
+
+        return self.save_base_path.with_name("model_patch_info.json")
 
 
 @dataclasses.dataclass

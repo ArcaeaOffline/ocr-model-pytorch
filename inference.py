@@ -7,12 +7,12 @@ from PIL import Image
 import config as cfg
 from src.models import CRNN
 from src.utils.model_decoders import decode_padded_predictions, decode_predictions
-from src.utils.model_info import ModelInfo
+from src.utils.model_info import TrainingInfo
 
-model_info = ModelInfo.from_dict(
-    json.loads(cfg.MODEL.save_info_path.read_text(encoding="utf-8"))
+training_info = TrainingInfo.from_dict(
+    json.loads(cfg.MODEL.save_training_info_path.read_text(encoding="utf-8"))
 )
-labels = model_info.labels
+labels = training_info.labels
 
 
 def inference(image_path, model, device):
