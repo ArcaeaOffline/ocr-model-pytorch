@@ -1,7 +1,6 @@
 import dataclasses
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 from peewee import SqliteDatabase
 
@@ -36,11 +35,11 @@ class ModelConfig:
     pad_token: str = "-"
 
     save_base_path: Path = Path("outputs") / "model.pth"
-    save_early_stop_path_override: Optional[Path] = None
-    save_best_acc_path_override: Optional[Path] = None
-    save_info_path_override: Optional[Path] = None
-    save_training_info_path_override: Optional[Path] = None
-    save_patch_info_path_override: Optional[Path] = None
+    save_early_stop_path_override: Path | None = None
+    save_best_acc_path_override: Path | None = None
+    save_info_path_override: Path | None = None
+    save_training_info_path_override: Path | None = None
+    save_patch_info_path_override: Path | None = None
 
     @property
     def save_early_stop_path(self):
@@ -102,7 +101,7 @@ class OnnxConfig:
 
 @dataclasses.dataclass
 class MiscConfig:
-    start_timestamp = datetime.now(timezone.utc).astimezone()
+    start_timestamp = datetime.now(UTC).astimezone()
 
     @property
     def start_timestamp_str(self):

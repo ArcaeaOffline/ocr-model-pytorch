@@ -11,7 +11,7 @@ import config as cfg
 from src.utils import DatabaseHelper, SamplesHelper
 
 os.environ["NO_ALBUMENTATIONS_UPDATE"] = "1"
-import albumentations  # noqa: E402
+import albumentations
 
 PIL.ImageFile.LOAD_TRUNCATED_IMAGES = True
 
@@ -49,9 +49,13 @@ class ClassificationDataset:
 
 
 def build_dataloaders(
-    database_helper: DatabaseHelper = DatabaseHelper(),
-    samples_helper: SamplesHelper = SamplesHelper(),
+    database_helper: DatabaseHelper | None = None,
+    samples_helper: SamplesHelper | None = None,
 ):
+    if database_helper is None:
+        database_helper = DatabaseHelper()
+    if samples_helper is None:
+        samples_helper = SamplesHelper()
     sample_files = []
     original_targets: list[str] = []
 

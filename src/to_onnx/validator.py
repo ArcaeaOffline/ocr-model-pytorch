@@ -26,7 +26,7 @@ def decode_predictions(
 
         string = string.split(blank_token)
         string = [x for x in string if x != ""]
-        string = [list(set(x))[0] for x in string]
+        string = [next(iter(set(x))) for x in string]
         texts.append("".join(string))
     return texts
 

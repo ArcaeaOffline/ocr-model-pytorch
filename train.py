@@ -15,8 +15,8 @@ from src import engine
 from src.models import CRNN
 from src.utils.early_stopping import EarlyStopping
 from src.utils.logging_config import predictions_table, setup_logging
-from src.utils.model_info import dump_training_info
 from src.utils.model_decoders import decode_padded_predictions, decode_predictions
+from src.utils.model_info import dump_training_info
 from src.utils.plot import plot_acc, plot_losses
 
 # Setup rich console
@@ -180,5 +180,5 @@ if __name__ == "__main__":
     try:
         torch.cuda.empty_cache()
         run_training()
-    except Exception:
+    except Exception:  # noqa: BLE001 -- top-level runner; report any failure via rich
         console.print_exception()

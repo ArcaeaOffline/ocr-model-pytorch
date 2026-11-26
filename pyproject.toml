@@ -28,14 +28,3 @@ package = false
 
 [tool.ruff]
 extend-exclude = ["archive"]
-
-[tool.ruff.lint]
-# Keep the classic default set; broader rule families would flag style
-# conventions this codebase intentionally uses (typing.Optional, default-arg
-# singletons, __init__ re-exports).
-select = ["E4", "E7", "E9", "F"]
-
-[tool.ruff.lint.per-file-ignores]
-"classify.py" = ["F405"]
-"src/models/__init__.py" = ["F401"]
-"src/utils/__init__.py" = ["F401"]

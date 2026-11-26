@@ -1,8 +1,8 @@
-from rich.progress import track
-from typing import Any, List, Tuple
+from typing import Any
 
 import torch
-import torch.nn as nn
+from rich.progress import track
+from torch import nn
 from torch.optim import Optimizer
 from torch.utils.data import DataLoader
 
@@ -43,7 +43,7 @@ def train_fn(
 
 def eval_fn(
     model: nn.Module, data_loader: DataLoader, device: torch.device
-) -> Tuple[List[Any], float]:
+) -> tuple[list[Any], float]:
     """
     Evaluate the model on the provided data.
 

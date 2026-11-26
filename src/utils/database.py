@@ -1,5 +1,4 @@
 from pathlib import Path
-from typing import Optional
 
 from peewee import CharField, Database, DoesNotExist, Model
 
@@ -38,7 +37,7 @@ class DatabaseHelper:
 
     def get_sample_label(
         self, filepath: Path, ignore_skipped: bool = True
-    ) -> Optional[str]:
+    ) -> str | None:
         try:
             item = ImageFile.get(ImageFile.filename == filepath.name)
             if ignore_skipped and item.label == "__SKIPPED__":

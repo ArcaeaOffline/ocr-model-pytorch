@@ -1,5 +1,5 @@
 import dataclasses
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import config as cfg
 
@@ -23,7 +23,7 @@ class TrainingInfo:
 
     @property
     def built_timestamp(self) -> int:
-        return int(self.built_time.astimezone(timezone.utc).timestamp())
+        return int(self.built_time.astimezone(UTC).timestamp())
 
     def asdict(self):
         return {
@@ -50,7 +50,7 @@ class TrainingInfo:
             use_attention=model_info_dict["use_attention"],
             use_ctc=model_info_dict["use_ctc"],
             built_time=datetime.fromtimestamp(
-                model_info_dict["built_timestamp"], timezone.utc
+                model_info_dict["built_timestamp"], UTC
             ),
             blank_token=model_info_dict["blank_token"],
             pad_token=model_info_dict["pad_token"],

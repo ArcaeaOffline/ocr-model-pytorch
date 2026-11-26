@@ -1,5 +1,4 @@
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import UTC, datetime
 
 import onnx
 
@@ -134,7 +133,7 @@ def write_onnx_custom_metadata(
     onnx_model: onnx.ModelProto,
     version: tuple[int, int, int] = (1, 0, 0),
     graph_name: str = "crnn_patched",
-    built_timestamp: Optional[int] = None,
+    built_timestamp: int | None = None,
 ):
     onnx_model.graph.name = graph_name
     onnx_model.model_version = encode_semver(*version)
@@ -146,7 +145,7 @@ def write_onnx_custom_metadata(
 
     patched_timstamp_metadata = onnx_model.metadata_props.add()
     patched_timstamp_metadata.key = "patched_timestamp"
-    patched_timstamp_metadata.value = str(int(datetime.now(timezone.utc).timestamp()))
+    patched_timstamp_metadata.value = str(int(datetime.now(UTC).timestamp()))
 
     image_width_metadata = onnx_model.metadata_props.add()
     image_width_metadata.key = "image_width"
