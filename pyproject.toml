@@ -2,25 +2,23 @@
 name = "ocr-model-pytorch"
 version = "1.0.3"
 description = "CRNN OCR model training for Arcaea Offline"
-# torch 2.4.1 ships no cp313 wheels
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.13,<3.16"
 dependencies = [
-    # PyPI Windows wheels are CPU builds; CUDA builds need the pytorch index
-    "torch==2.4.1",
-    "torchvision==0.19.1",
-    # onnxruntime 1.18.1 wheels declare numpy<2.0
-    "numpy==1.26.4",
-    # scipy 1.18 imports np.long, which only exists in numpy>=2
-    "scipy==1.13.1",
-    "pillow==12.3.0",
-    "albumentations==2.0.8",
-    "peewee==4.3.0",
-    "scikit-learn==1.9.0",
-    "onnx==1.22.0",
-    "onnxruntime==1.18.1",
-    "rich==15.0.0",
-    "matplotlib==3.11.1",
-    "tensorboard==2.21.0",
+  "torch==2.15.0",
+  "torchvision==0.29.2",
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "pillow==13.0.0",
+  "albumentations==2.0.8",
+  "peewee==4.5.3",
+  "scikit-learn==1.9.1",
+  "onnx==1.23.2",
+  # required by torch.onnx.export's dynamo-based exporter
+  "onnxscript==0.7.2",
+  "onnxruntime==1.32.0",
+  "rich==15.0.0",
+  "matplotlib==3.11.2",
+  "tensorboard==2.21.0",
 ]
 
 [tool.uv]
