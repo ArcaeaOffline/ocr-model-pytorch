@@ -4,13 +4,13 @@ from src.config import (
     ModelConfig,
     OnnxConfig,
     SamplesConfig,
-    TraningConfig,
+    TrainingConfig,
 )
 
 SAMPLES = SamplesConfig()
 LABELS = LabelsConfig()
 MODEL = ModelConfig()
-TRAINING = TraningConfig()
+TRAINING = TrainingConfig()
 MISC = MiscConfig()
 
 ONNX = OnnxConfig(

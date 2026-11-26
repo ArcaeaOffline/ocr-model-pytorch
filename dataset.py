@@ -103,14 +103,14 @@ def build_dataloaders(
         image_paths=train_imgs,
         targets=train_targets,
         resize=(cfg.MODEL.image_height, cfg.MODEL.image_width),
-        transform=albumentations.Compose([albumentations.ToGray(always_apply=True)]),
+        transform=albumentations.Compose([albumentations.ToGray(p=1.0)]),
     )
     train_dataset_downscale = ClassificationDataset(
         image_paths=train_imgs,
         targets=train_targets,
         resize=(cfg.MODEL.image_height, cfg.MODEL.image_width),
         transform=albumentations.Compose(
-            [albumentations.Downscale(scale_range=(0.4, 0.4), always_apply=True)]
+            [albumentations.Downscale(scale_range=(0.4, 0.4), p=1.0)]
         ),
     )
 

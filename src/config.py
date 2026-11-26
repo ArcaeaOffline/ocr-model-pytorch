@@ -79,7 +79,7 @@ class ModelConfig:
 
 
 @dataclasses.dataclass
-class TraningConfig:
+class TrainingConfig:
     device: str = "cuda"
     batch_size: int = 64
     num_workers: int = 8

@@ -33,7 +33,7 @@ model = CRNN(
     grayscale=cfg.MODEL.grayscale,
 )
 
-model.load_state_dict(torch.load(model_filepath))
+model.load_state_dict(torch.load(model_filepath, weights_only=True))
 model.eval()
 
 torch_input = torch.randn(

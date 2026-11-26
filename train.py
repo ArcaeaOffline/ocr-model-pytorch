@@ -58,6 +58,7 @@ def run_training():
     )
 
     best_acc = 0.0
+    best_model_wts = copy.deepcopy(model.state_dict())
     train_loss_data = []
     valid_loss_data = []
     accuracy_data = []
@@ -124,7 +125,7 @@ def run_training():
             logger.info(f"New best accuracy {best_acc} achieved at epoch {epoch}.")
             best_model_wts = copy.deepcopy(model.state_dict())
             if cfg.TRAINING.save_checkpoints:
-                torch.save(model, f"logs/checkpoint-{(best_acc*100):.2f}.pth")
+                torch.save(model.state_dict(), f"logs/checkpoint-{(best_acc*100):.2f}.pth")
 
         scheduler.step(test_loss)
         writer.add_scalar("Learning rate", torch.Tensor(scheduler.get_last_lr()), epoch)
